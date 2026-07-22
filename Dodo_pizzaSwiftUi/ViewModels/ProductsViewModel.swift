@@ -3,20 +3,29 @@ import SwiftUI
 final class ProductsViewModel: ObservableObject {
 
     @Published var products: [Product] = []
+    @Published var banners: [Product] = []
     @Published var isLoading = false
     @Published var error: Error?
 
-    private let service: ProductsServiceProtocol
+    private let productsService: ProductsServiceProtocol
+    private let bannersService: BannersServiceProtocol
 
-    init(service: ProductsServiceProtocol) {
-        self.service = service
+    init(
+        productsService: ProductsServiceProtocol,
+        bannersService: BannersServiceProtocol
+    ) {
+        self.productsService = productsService
+        self.bannersService = bannersService
     }
 
     func loadProducts() async {
         isLoading = true
 
         do {
-            products = try await service.fetchProducts()
+            async let fetchedProducts = productsService.fetchProducts()
+            async let fetchedBanners = bannersService.fetchBanners()
+            products = try await fetchedProducts
+            banners = try await fetchedBanners
         } catch {
             self.error = error
         }
