@@ -4,4 +4,5 @@ enum API {
 
 enum Endpoint {
     static let products = "\(API.baseURL)/products"
+    static let banners = "\(API.baseURL)/banners"
 }
