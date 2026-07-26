@@ -1,5 +1,4 @@
-import SwiftUI
-
+import SwiftUICore
 struct ProductRowView: View {
 
     let product: Product
@@ -34,6 +33,20 @@ struct ProductRowView: View {
 
             Spacer()
         }
-        .padding(.vertical, 8)
+        .padding(12)
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(Color.gray.opacity(0.15), lineWidth: 1)
+        )
+        .shadow(
+            color: .black.opacity(0.06),
+            radius: 8,
+            x: 0,
+            y: 3
+        )
+        .padding(.horizontal, 0)
+        .padding(.vertical, 6)
     }
 }

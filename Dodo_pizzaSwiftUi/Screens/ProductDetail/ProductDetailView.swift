@@ -54,6 +54,7 @@ struct ProductDetailView: View {
                     }
         .navigationTitle(product.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
     }
     
 }
